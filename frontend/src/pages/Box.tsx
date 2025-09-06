@@ -3,7 +3,7 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import { toast } from "sonner";
 
 type Lead = {
-  id: string | number;
+  _id: string | number;
   name: string;
   email: string;
   phoneNumber: string;
@@ -18,7 +18,6 @@ interface LeadBoxProps {
 }
 
 export const LeadBox = ({ leads }: LeadBoxProps) => {
-  console.log(leads);
   if (!leads || leads.length === 0) {
     return (
       <p className="text-center font-black mt-10 text-xl">No leads found.</p>
@@ -28,7 +27,7 @@ export const LeadBox = ({ leads }: LeadBoxProps) => {
   const handleDelete = async (id: string | number) => {
     console.log("Deleting lead with ID:", id);
     try {
-      await axios.delete(`http://localhost:3000/api/v1/lead/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_BACKEND_URL}/lead/${id}`, {
         withCredentials: true,
       });
       toast.success("Lead deleted successfully! Refresh the page to see changes.");
@@ -72,7 +71,7 @@ export const LeadBox = ({ leads }: LeadBoxProps) => {
           </thead>
           <tbody>
             {leads.map((lead) => (
-              <tr key={lead.id}>
+              <tr key={lead._id}>
                 <td className="border border-gray-300 px-4 py-2">
                   {lead.name}
                 </td>

@@ -4,14 +4,14 @@ import { LeadBox } from "./Box";
 import { Form } from "./Form";
 
 interface Lead {
-  id: number;
+  _id: string | number;
   name: string;
   email: string;
   phoneNumber: string;
-  location: string;
-  interestedService: string;
   organization: string;
   jobTitle: string;
+  location: string;
+  interestedService: string;
 }
 
 export const Leads = () => {
@@ -27,13 +27,14 @@ export const Leads = () => {
     fetchLeads();
   }, []);
 
-  const filterLeadsByName = allLeads.filter(
-    (lead) =>
-      lead.name.toLowerCase().includes(searchItem.toLowerCase()) ||
-      lead.email.toLowerCase().includes(searchItem.toLowerCase()) ||
-      lead.organization.toLowerCase().includes(searchItem.toLowerCase())
-  );
-  console.log(allLeads);
+  const filterLeadsByName = Array.isArray(allLeads)
+  ? allLeads.filter((lead) =>
+      (lead.name ?? "").toLowerCase().includes(searchItem.toLowerCase()) ||
+      (lead.email ?? "").toLowerCase().includes(searchItem.toLowerCase()) ||
+      (lead.organization ?? "").toLowerCase().includes(searchItem.toLowerCase())
+    )
+  : [];
+
 
   return (
     <div>
@@ -44,7 +45,7 @@ export const Leads = () => {
               ALL Leads
             </h1>
             <p className="text-md font-bold text-gray-600">
-              Total Leads: {allLeads.length}
+              Total Leads: {allLeads?.length || 0}
             </p>
           </div>
         </div>
